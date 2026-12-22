@@ -40,6 +40,11 @@ function Colorscheme.on_shadesofpurple()
         vim.g.shades_of_purple_airline = 1
         vim.cmd.colorscheme("shades_of_purple")
         vim.api.nvim_set_hl(0, "Keyword", { fg = "#FF9D00" })
+        vim.api.nvim_set_hl(0, "Statement", {link="Keyword"})
+        -- treesitter captures shared by all languages: def/function/fn, class/struct/enum, return
+        for _, group in ipairs({ "@keyword.function", "@keyword.type", "@keyword.return" }) do
+            vim.api.nvim_set_hl(0, group, { fg = "#FF9D00", bold = true })
+        end
         vim.api.nvim_set_hl(0, "Function", { fg = "#FAD000" })
         vim.api.nvim_set_hl(0, "NormalFloat", { bg = "#1E1E3F" })
         -- vim.api.nvim_set_hl(0, "NormalFloat", { bg = "#4D21FC" })

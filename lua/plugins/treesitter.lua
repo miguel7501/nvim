@@ -12,6 +12,19 @@ return {
         {"nvim-treesitter/nvim-treesitter-textobjects", branch="main"},
     },
     config = function()
+        -- The main branch ignores `highlight = { enable = true }`, so start it ourselves.
+        vim.api.nvim_create_autocmd("FileType", {
+            group = vim.api.nvim_create_augroup("TreesitterHighlight", { clear = true }),
+            callback = function(args)
+                -- keep regex syntax if the parser or its highlight query is missing or broken
+                local lang = vim.treesitter.language.get_lang(args.match) or args.match
+                local ok, query = pcall(vim.treesitter.query.get, lang, "highlights")
+                if ok and query then
+                    pcall(vim.treesitter.start, args.buf, lang)
+                end
+            end,
+        })
+
         ---@diagnostic disable-next-line: missing-fields
         require("nvim-treesitter").setup {
             ensure_installed = { "lua", "python", "markdown", "yaml", "toml", "xml", "ini", "csv", "comment", "sql", },
