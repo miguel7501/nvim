@@ -175,6 +175,18 @@ function M.gf() --TODO :term may break filenames into multiple lines and that br
 end
 
 
+-- TODO write a func that works with any motion and evals the selected range in python or some other program
+vim.keymap.set({ 'n', 'v', }, '=',
+    function()
+        local region = vim.fn.getregionpos(vim.fn.getpos('v'), vim.fn.getpos('.'), {
+            type = 'v',
+            exclusive = false,
+            eol = false,
+        })
+        vim.print(region)
+    end)
+
+
 return M
 
 

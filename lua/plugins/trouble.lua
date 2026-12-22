@@ -69,14 +69,14 @@ return {
             warn_no_results = false,
         }
         vim.keymap.set('n', 'gd', '<cmd>Trouble lsp_definitions toggle<cr>')
+        vim.keymap.del('n', 'grr') -- default qflist references
         vim.keymap.set('n', 'grt', '<cmd>Trouble lsp_references toggle<cr>zz')
         vim.keymap.set('n', '<leader>t', "<cmd>Trouble diagnostics toggle filter.buf=0<cr>")
         vim.keymap.set('n', '<leader>T', "<cmd>Trouble diagnostics toggle<cr>")
         vim.keymap.set('n', '<leader>ls', function()
             vim.cmd("Trouble symbols toggle")
             -- this folds by one layer initially
-            require("trouble").fold_more()
-            require("trouble").fold_more()
+            require("trouble").fold_more() ---@diagnostic disable-line[missing-parameter]
         end)
     end
 }

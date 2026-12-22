@@ -33,6 +33,8 @@ elseif string.match(cwd, "love2d") then
     table.insert(lua_libs, vim.fs.joinpath(vim.fn.stdpath("data"), "lazy/love2d.nvim/libraries/luasocket/library"))
     table.insert(lua_libs, vim.fs.joinpath(vim.fn.stdpath("data"), "lazy/love2d.nvim/libraries/love2d/library"))
     table.insert(disabled_diagnostics, "duplicate-set-field")
+elseif string.match(cwd, "hypr") then
+    table.insert(lua_libs, "/usr/share/hypr/stubs")
 
 end
 vim.lsp.config['lua_ls'] = {
